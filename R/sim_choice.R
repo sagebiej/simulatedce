@@ -28,8 +28,8 @@
 #' @param correlation Optional correlation matrix over the random coefficients. See
 #'   [make_rand_params()] and [correlate()]. The correlation enters the data
 #'   generating process; estimating it is a separate matter, and `model = "mixed"`
-#'   fits independent random parameters whatever `correlation` says, so the gap
-#'   between the two is exactly what you would be measuring.
+#'   fits independent random parameters whatever `correlation` says, so you
+#'   would be measuring the gap between the two.
 #' @param estimator Which model fitter to use. `"mixl"` by default, which handles
 #'   both `model` settings. Pass a function of your own to fit something else and
 #'   still get the simulation, aggregation and power machinery around it. See
@@ -44,7 +44,7 @@
 #'   state, exactly as calling [set.seed()] yourself would.
 #' @param resample Redraw which choice sets each respondent sees for every
 #'   simulation run. Only relevant with `sets_per_resp`. `TRUE` by default,
-#'   because the allocation is part of the data generating process: fix it and you
+#'   because the allocation is part of the data generating process. Fix it and you
 #'   measure the performance of one particular allocation rather than of the
 #'   design. Ignored for blocked designs, where the blocks are fixed anyway.
 #' @param utility_transform_type How the utility function you entered is
@@ -65,8 +65,8 @@
 #'   cost stays the same. Time your own case rather than assuming.
 #'
 #'   Both modes are reproducible from a seed, but they do not produce the *same*
-#'   numbers: parallel runs draw from separate L'Ecuyer streams rather than from
-#'   this session's stream. Parallel results do not depend on how many workers you
+#'   numbers, because parallel runs draw from separate L'Ecuyer streams rather
+#'   than from this session's stream. Parallel results do not depend on how many workers you
 #'   use, so a rerun on a different machine still reproduces. Do not compare a
 #'   sequential run against a parallel one and expect them to agree run for run;
 #'   compare their summaries, which converge as `no_sim` grows.

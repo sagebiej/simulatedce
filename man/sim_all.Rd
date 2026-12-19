@@ -121,8 +121,8 @@ rather than its moments, so a \code{lognormal} reports \code{meanlog} and \code{
 \item{correlation}{Optional correlation matrix over the random coefficients. See
 \code{\link[=make_rand_params]{make_rand_params()}} and \code{\link[=correlate]{correlate()}}. The correlation enters the data
 generating process; estimating it is a separate matter, and \code{model = "mixed"}
-fits independent random parameters whatever \code{correlation} says, so the gap
-between the two is exactly what you would be measuring.}
+fits independent random parameters whatever \code{correlation} says, so you
+would be measuring the gap between the two.}
 
 \item{estimator}{Which model fitter to use. \code{"mixl"} by default, which handles
 both \code{model} settings. Pass a function of your own to fit something else and
@@ -143,7 +143,7 @@ given. See \code{\link[=draw_sets]{draw_sets()}}. Ignored otherwise.}
 
 \item{resample}{Redraw which choice sets each respondent sees for every
 simulation run. Only relevant with \code{sets_per_resp}. \code{TRUE} by default,
-because the allocation is part of the data generating process: fix it and you
+because the allocation is part of the data generating process. Fix it and you
 measure the performance of one particular allocation rather than of the
 design. Ignored for blocked designs, where the blocks are fixed anyway.}
 
@@ -168,8 +168,8 @@ models shift the balance further towards parallel, since the fixed startup
 cost stays the same. Time your own case rather than assuming.
 
 Both modes are reproducible from a seed, but they do not produce the \emph{same}
-numbers: parallel runs draw from separate L'Ecuyer streams rather than from
-this session's stream. Parallel results do not depend on how many workers you
+numbers, because parallel runs draw from separate L'Ecuyer streams rather than
+from this session's stream. Parallel results do not depend on how many workers you
 use, so a rerun on a different machine still reproduces. Do not compare a
 sequential run against a parallel one and expect them to agree run for run;
 compare their summaries, which converge as \code{no_sim} grows.}

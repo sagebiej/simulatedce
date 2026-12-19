@@ -192,8 +192,8 @@ simulate_choices <- function(data, utility, setspp, bcoeff, decisiongroups = c(0
   }
 
   nr <- nrow(data)
-  ## Standard Gumbel via the inverse cdf. This is exactly what
-  ## evd::rgumbel(n, 0, 1) does, so old seeds still reproduce.
+  ## Standard Gumbel via the inverse cdf. This matches evd::rgumbel(n, 0, 1),
+  ## so old seeds still reproduce.
   for (k in seq_len(n_alt)) data[[ecols[k]]] <- -log(stats::rexp(nr))
   for (k in seq_len(n_alt)) data[[ucols[k]]] <- data[[vcols[k]]] + data[[ecols[k]]]
 

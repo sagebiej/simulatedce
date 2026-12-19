@@ -41,8 +41,8 @@
 #'   from pairwise values. Coefficients it does not mention are drawn independently
 #'   as before.
 #'
-#'   Correlation is imposed with a Gaussian copula: correlated standard normals are
-#'   drawn, turned into uniforms, and pushed through each coefficient's own
+#'   Correlation is imposed with a Gaussian copula. Correlated standard normals
+#'   are drawn, turned into uniforms, and pushed through each coefficient's own
 #'   marginal. That works whatever the marginals are, so a lognormal price
 #'   coefficient can be correlated with a triangular quality coefficient. The
 #'   number you give is the correlation of the underlying normals. For normal

@@ -95,8 +95,8 @@ sim_all(nosim = 20, resps = 200, designpath = dir, u = ul,
 \section{Parallel runs}{
 
 In parallel mode your function is sent to worker processes, so it has to be
-self-contained: refer to packages with \code{::}, and do not rely on objects in your
-global environment unless they travel with the closure. Anything holding an
+self-contained. Refer to packages with \code{::}, and do not rely on objects
+in your global environment unless they travel with the closure. Anything holding an
 external pointer, as a compiled model does, will not survive the trip and has to
 be rebuilt inside the function.
 }

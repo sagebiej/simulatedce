@@ -2,8 +2,8 @@
 #'
 #' @description
 #' `simulate_choices()` returns wide data: one row per choice occasion, with a
-#' column for each alternative's attributes. That is what `mixl` and `apollo`
-#' expect, so if those are your estimators you need nothing from this function.
+#' column for each alternative's attributes. `mixl` and `apollo` expect that
+#' shape, so if those are your estimators you need nothing from this function.
 #'
 #' `mlogit`, `gmnl` and `survival::clogit` want long data instead: one row per
 #' alternative per choice occasion, with a single column per attribute and a

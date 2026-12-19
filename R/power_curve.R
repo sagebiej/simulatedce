@@ -16,7 +16,7 @@
 #' @details
 #' The runs are independent, so if you set a `seed` the same seed is used for every
 #' sample size. That makes the curve reproducible and removes one source of
-#' wobble between neighbouring points, at the cost of correlating them: a design
+#' wobble between neighbouring points, at the cost of correlating them. A design
 #' that happens to suit that seed flatters every point equally. Leave `seed` empty
 #' if you would rather each point be an independent draw.
 #'

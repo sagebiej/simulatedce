@@ -4,8 +4,8 @@
 #' A choice model is identified by the variation *within* each choice situation.
 #' If two attributes always move together across the alternatives on offer, no
 #' sample size will separate their coefficients, and the estimates you get back
-#' will be meaningless rather than merely imprecise. This is easy to do by
-#' accident, and nothing downstream complains: the models converge, the summary
+#' will be meaningless rather than imprecise. This is easy to do by
+#' accident, and nothing downstream complains. The models converge, the summary
 #' table fills in, and the numbers are wrong.
 #'
 #' `check_design()` builds the matrix of identifying variation and reports whether
@@ -86,8 +86,8 @@ check_design <- function(design, u = NULL, bcoeff = NULL, designtype = NULL) {
 
   ## ---- identifying variation ------------------------------------------------
   ##
-  ## Centre each term within its choice situation. What survives is what the
-  ## likelihood can see.
+  ## Centre each term within its choice situation. The likelihood sees only the
+  ## variation that survives.
 
   centred <- x
   for (j in seq_along(terms)) {
@@ -145,7 +145,7 @@ check_design <- function(design, u = NULL, bcoeff = NULL, designtype = NULL) {
       "on the value of another coefficient, as a specification in ",
       "willingness-to-pay space does. Identification cannot be read off the design ",
       "the way it can for a linear-in-parameters model, so the rank reported above ",
-      "says nothing about whether your model is estimable. It very well may be. ",
+      "says nothing about whether your model is estimable. It may well be. ",
       "Check it by simulating a large sample and seeing whether the coefficients ",
       "come back."
     ))

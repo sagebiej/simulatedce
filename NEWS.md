@@ -6,7 +6,7 @@
   coefficients**, which 0.5.0 introduced. A specification in willingness-to-pay
   space, `-blambda * (cost - bwtp * qual)`, was reported as "not identified,
   `bwtp` has no variation, no sample size will fix this; the design has to
-  change". All of it was false: the design is fine and the model estimates
+  change". All of it was false. The design is fine and the model estimates
   perfectly well. The method reads each coefficient's regressor off the utility by
   setting that coefficient to 1 and the rest to 0, which only works when the
   utility is linear in the coefficients, and it did not check. It now does, reports
@@ -27,16 +27,16 @@
   than discarded, so `summaryall` and the per-design `summary` now report the bias,
   the root mean squared error, and the coverage, the share of runs whose 95%
   interval contained the true value. Coverage is the diagnostic power does not
-  give you: a design can be well powered and still produce intervals that are too
-  narrow. Comparing the mean reported standard error against the spread of the
+  give you, because a design can be well powered and still produce intervals that
+  are too narrow. Comparing the mean reported standard error against the spread of the
   estimates across runs says whether the standard errors are honest.
 * **Correlated random parameters.** `correlation` on `make_rand_params()`,
   `simulate_choices()`, `sim_choice()` and `sim_all()` takes a correlation matrix
   over some or all of the random coefficients, and `correlate()` builds one from
   pairwise values. Correlation is imposed with a Gaussian copula, so any marginal
-  can be correlated with any other: a lognormal price coefficient with a triangular
-  quality coefficient, for instance. With normal marginals the realised correlation
-  is exactly what you asked for; with others the rank correlation is exact and the
+  can be correlated with any other, for instance a lognormal price coefficient
+  with a triangular quality coefficient. With normal marginals the realised correlation
+  is the one you asked for; with others the rank correlation is exact and the
   Pearson correlation close. The correlation enters the data generating process;
   `model = "mixed"` still fits independent random parameters, which is what makes
   the comparison interesting.
@@ -47,7 +47,7 @@
   the respondent-level coefficient draws are carried through.
 * **A `quantity` column** on `summaryall`, saying whether each row is an
   `"estimate"`, a `"pvalue"` or an `"se"`. Nothing downstream has to know the row
-  naming scheme in order to pick out the coefficients.
+  naming scheme to pick out the coefficients.
 * An estimator may now return `se` alongside `coefficients` and `pvalues`. Supply
   it and you get coverage; leave it out and coverage is `NA`. See `?estimators`.
 
@@ -59,7 +59,7 @@ Six additions, all of them things the package could not do before.
 
 * **`check_design()`** reports whether a design can identify the model you mean to
   estimate. It centres every term within each choice situation, which is the
-  variation a logit can actually see, and reports the rank of that matrix, which
+  variation a logit can see, and reports the rank of that matrix, which
   terms are collinear if it is short, how many distinct patterns of variation
   there are, the correlations between terms, and how many choice situations offer
   identical or dominated alternatives. With `u` supplied it uses the exact terms
@@ -215,7 +215,7 @@ designs, and replaces the vignettes.
   leaked five `tictoc` timers per call, because the matching `toc()` sat inside a
   lazily evaluated message argument and never ran below verbose level 3. `sim_all()`
   then popped one of those instead of its own. The timings are no longer built on a
-  shared stack, and the `verbose = 3` timings actually print a duration where before
+  shared stack, and the `verbose = 3` timings print a duration where before
   they printed blank lines.
 * **A respondent could be split across two decision groups.** Groups were cut on row
   number, so a boundary falling inside someone's block of choice sets gave them one

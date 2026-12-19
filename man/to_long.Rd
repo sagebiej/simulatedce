@@ -27,8 +27,7 @@ sorted by \code{ID}, \code{task} and \code{alt}.
 }
 \description{
 \code{simulate_choices()} returns wide data: one row per choice occasion, with a
-column for each alternative's attributes. That is what \code{mixl} and \code{apollo}
-expect, so if those are your estimators you need nothing from this function.
+column for each alternative's attributes. \code{mixl} and \code{apollo} expect that shape, so if those are your estimators you need nothing from this function.
 
 \code{mlogit}, \code{gmnl} and \code{survival::clogit} want long data instead: one row per
 alternative per choice occasion, with a single column per attribute and a

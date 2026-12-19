@@ -88,7 +88,7 @@
 #'
 #' @section Parallel runs:
 #' In parallel mode your function is sent to worker processes, so it has to be
-#' self-contained: refer to packages with `::`, and do not rely on objects in your
+#' self-contained. Refer to packages with `::`, and do not rely on objects in your
 #' global environment unless they travel with the closure. Anything holding an
 #' external pointer, as a compiled model does, will not survive the trip and has to
 #' be rebuilt inside the function.
@@ -210,7 +210,7 @@ spec_for_data <- function(spec, data) {
 }
 
 
-#' Point the utility formulas at the column names the simulated data actually has
+#' Point the utility formulas at the column names the simulated data has
 #'
 #' `simulate_choices()` turns every dot in a column name into an underscore, because
 #' that is what the estimation needs, so `alt1.price` in a utility function is
@@ -249,7 +249,7 @@ align_utility_to_data <- function(utility, data) {
 }
 
 
-#' Check what an estimator handed back, and say precisely what is wrong
+#' Check what an estimator handed back, and say what is wrong
 #' @noRd
 check_estimator_result <- function(res, run) {
   where <- paste0(" (run ", run, ")")

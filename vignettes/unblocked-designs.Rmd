@@ -59,8 +59,8 @@ head(allocation[, c("ID", "task", "Choice.situation", "alt1.price")], 10)
 
 Each respondent gets 8 rows. `task` numbers them 1 to 8 in the order they were
 shown, and `Choice.situation` records which row of the design that was. Keeping
-both matters: `task` is the choice occasion your panel model needs, and
-`Choice.situation` is what tells you which set was actually seen.
+both matters. `task` is the choice occasion your panel model needs, and
+`Choice.situation` says which set was seen.
 
 ```{r shape}
 c(rows = nrow(allocation), respondents = length(unique(allocation$ID)))
@@ -101,11 +101,11 @@ Balance matters because your design was optimised as a whole. If the realised
 sample happens to use one choice situation twice as often as another, you are no
 longer running the design you chose, and the extra variability shows up in your
 estimates for no good reason. `"balanced"` keeps that noise out while leaving the
-allocation genuinely random from any individual respondent's point of view.
+allocation random from any individual respondent's point of view.
 
 ## Redrawing every run
 
-Here is the part that matters most, and it is easy to get wrong.
+This part is easy to get wrong.
 
 Which sets a respondent saw is part of the data generating process, not a fixed
 property of the design. So `sim_all()` redraws the allocation for every simulation
@@ -146,10 +146,10 @@ drawn_sets(resample = FALSE)
 Set `resample = FALSE` only when you deliberately want to hold the allocation
 constant, for instance to isolate the effect of something else.
 
-## Does it cost you anything?
+## The cost of random allocation
 
-Random allocation adds a source of variation that blocking removes, so it is fair
-to ask what you pay for it. Compare the same design used three ways:
+Random allocation adds a source of variation that blocking removes. Compare the
+same design used three ways:
 
 ```{r compare}
 blocked <- design
@@ -182,20 +182,21 @@ round(cbind(
 ), 4)
 ```
 
-All three recover the true coefficients, which is the first thing to check: random
-allocation does not bias anything.
+All three recover the true coefficients, so random allocation does not bias
+anything. That is the first thing to check.
 
 The standard deviations across runs are what to compare next. Blocking and balanced
-drawing come out essentially the same. Independent random drawing is noticeably
+drawing come out almost the same. Independent random drawing is noticeably
 noisier for the price coefficient, because how often each choice situation gets used
 now varies from run to run on top of every other source of variation. For the
 quality coefficient the three are indistinguishable here. With 60 runs these
 standard deviations are themselves uncertain, so treat a small difference as noise
 and a large one as real.
 
-The practical summary is that `"balanced"` costs you essentially nothing and buys
-you the freedom not to block. `"random"` can cost you precision for no benefit, and
-exists mainly because it is what people expect the words "at random" to mean.
+The practical summary is that `"balanced"` costs almost nothing and buys you the
+freedom not to block. `"random"` can cost you precision for no benefit, and
+exists mainly because people expect "at random" to mean a free draw from all
+sets.
 
 ## Rules and errors
 
@@ -216,7 +217,7 @@ draw_sets(design, respondents = 20, sets_per_resp = 50)
 
 ## Checking the realised allocation
 
-Two things are worth a glance after any run that uses `sets_per_resp`:
+Check two things after any run that uses `sets_per_resp`:
 
 ```{r checks}
 d <- draw_sets(design, respondents = 100, sets_per_resp = 8)

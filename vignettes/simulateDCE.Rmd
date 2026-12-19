@@ -15,10 +15,10 @@ set.seed(5432)
 
 You have a choice experiment design and a hypothesis about how people will
 respond to it. Before you go to the field, you want to know whether that design
-and your planned sample size can actually recover the effects you care about.
-That is what this package is for: you write down the data generating process,
-it simulates respondents who behave that way, estimates your model on the
-simulated data many times over, and reports how the estimates behave.
+and your planned sample size can recover the effects you care about.
+simulateDCE answers that question. You write down the data generating process.
+The package simulates respondents who behave that way, estimates your model on
+the simulated data many times over, and reports how the estimates behave.
 
 This vignette walks through one complete simulation. Later vignettes cover
 individual features:
@@ -31,7 +31,7 @@ individual features:
 | `vignette("manipulations")` | Changing attributes before utilities are computed |
 | `vignette("unblocked-designs")` | Drawing choice sets at random per respondent |
 | `vignette("results")` | What comes back, and how to work with it |
-| `vignette("estimators")` | Availability, mixed logit, and fitting your own model |
+| `vignette("estimators")` | Availability, mixed logit, WTP space, and your own estimator |
 
 ## A design to simulate from
 
@@ -52,9 +52,9 @@ design <- data.frame(
 design
 ```
 
-Before simulating anything, check that the design can actually identify the model
+Before simulating anything, check that the design can identify the model
 you have in mind. A design whose attributes always move together will still
-converge and still fill in a summary table; the numbers will just be wrong.
+converge and still fill in a summary table; the numbers will be wrong.
 
 ```{r check}
 check_design(design)
@@ -101,10 +101,10 @@ bcoeff <- list(
 )
 ```
 
-That is the whole story: everyone weights price at $-0.15$ and quality at $0.15$,
-adds a random draw from a standard Gumbel distribution to each alternative, and
-picks whichever alternative comes out highest. This is exactly the multinomial
-logit model, so it is a data generating process an MNL should be able to
+That is the whole story. Everyone weights price at $-0.15$ and quality at
+$0.15$, adds a random draw from a standard Gumbel distribution to each
+alternative, and picks whichever alternative comes out highest. This is the
+multinomial logit model, so it is a data generating process an MNL should be able to
 recover. Price varies over a range of 4 and quality over a range of 1, so price
 does far more work here than the equal coefficients suggest. That asymmetry turns
 out to matter below.
@@ -122,15 +122,15 @@ result <- sim_all(
 )
 ```
 
-`nosim` is how many times the whole experiment is repeated. Forty is enough to
-see something here; for a result you would report, use several hundred. `resps`
-is the sample size you are testing.
+`nosim` is how many times the whole experiment is repeated. 40 runs show the
+pattern here. For a result you would report, use several hundred. `resps` is the
+sample size you are testing.
 
-The parameter summary at the top repeats what you asked for, which is worth
-reading: it is the cheapest way to catch a coefficient you meant to set
-differently. The summary table then reports, across the 30 runs, the mean of each
-estimate, how much it varied, and its range. The power line says in what share of
-runs every coefficient came out significant at 5%.
+Read the parameter summary at the top. It repeats what you asked for, and it is
+the cheapest way to catch a coefficient you meant to set differently. The summary
+table then reports, across the 40 runs, the mean of each estimate, how much it
+varied, and its range. The power line says in what share of runs every
+coefficient came out significant at 5%.
 
 ## Reading the result
 
@@ -169,10 +169,10 @@ result$powa
 result$powa_by_par
 ```
 
-`powa` is joint power: the share of runs in which *every* coefficient was
-significant. `powa_by_par` breaks it down, which is usually what you want, since
-one weak attribute drags joint power down while everything else is fine. That is
-exactly what happens here, and it is the whole reason to look at both.
+`powa` is joint power, the share of runs in which *every* coefficient was
+significant. `powa_by_par` breaks it down by coefficient, which is usually what
+you want. One weak attribute drags joint power down while the rest are fine, as
+it does here.
 
 ## Is the sample size enough?
 
@@ -196,7 +196,7 @@ curve[curve$parameter != "(all)", c("parameter", "resps", "power", "se")]
 
 Price is already detected in nearly every run at 60 respondents. Quality needs
 several hundred, because it varies over a range of 1 against price's range of 4.
-Two attributes with identical coefficients can therefore need very different
+Two attributes with identical coefficients can therefore need different
 sample sizes, and only the simulation tells you which. If your design has to
 support a claim about quality, this table is the argument for the sample size you
 ask a funder to pay for.

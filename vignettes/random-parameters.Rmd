@@ -135,10 +135,10 @@ The parameter summary now reports the distribution and its implied mean and
 standard deviation for the random coefficient, and a plain value for the fixed
 one.
 
-## What an MNL recovers from heterogeneous data
+## MNL on heterogeneous data
 
 The simulated respondents have their own price coefficients. The estimated model
-has one. What does that single number end up being?
+has one. The table below shows what that single number turns out to be.
 
 ```{r recovery}
 sa <- result$summaryall
@@ -187,19 +187,18 @@ recovered. As the spread of the price coefficient grows, ignoring it inflates th
 unexplained part of utility and every coefficient shrinks towards zero, price most
 of all because price is the one that varies.
 
-The bottom row is the practical consequence. Willingness to pay for quality is the
-ratio of the two coefficients, and because they shrink by different amounts the
-ratio does not survive either: it drifts upward as heterogeneity rises. So this is
-not a nuisance you can divide away. If preferences are heterogeneous and you fit an
-MNL, both your coefficients and your WTP estimates are off, and this table is how
-you find out by how much before it matters.
+The bottom row is the practical consequence. Willingness to pay for quality is
+the ratio of the two coefficients. They shrink by different amounts, so the ratio
+does not survive either. It drifts upward as heterogeneity rises. You cannot
+divide the problem away. If preferences are heterogeneous and you fit an MNL,
+both your coefficients and your WTP estimates are off, and this table says by how
+much.
 
-An MNL reports nothing at all about `truesd`. That is the information you give up
-by not estimating a mixed logit, and seeing the size of what you give up is the
-point of this exercise.
+An MNL reports nothing at all about `truesd`. You give that up by not
+estimating a mixed logit.
 
-`sd` in the earlier table is a third quantity again: how much the *estimate* moves
-between runs. Do not read it as heterogeneity.
+`sd` in the earlier table is a third quantity again, how much the *estimate*
+moves between runs. Do not read it as heterogeneity.
 
 ## Which distribution matters
 
@@ -233,7 +232,7 @@ All three recover close to their own mean, which is the reassuring result. The
 spread of the estimates across runs differs, though, because a bounded
 distribution produces less extreme respondents than an unbounded one.
 
-## What is in the simulated data
+## The simulated data
 
 With random parameters, each respondent's draw appears as a column, so you can
 check the data generating process directly:
@@ -252,7 +251,7 @@ all(tapply(d$bprice, d$ID, function(x) length(unique(x))) == 1)
 ```
 
 The draw is redrawn for every simulation run, so the heterogeneity is part of
-what is being simulated rather than a fixed feature of one dataset.
+the simulation rather than a fixed feature of one dataset.
 
 ## Correlated preferences
 
@@ -284,9 +283,9 @@ round(c(
 
 The correlation comes out where you asked, and the marginals are untouched.
 
-Under the hood this is a Gaussian copula: correlated standard normals are drawn,
+Under the hood this is a Gaussian copula. Correlated standard normals are drawn,
 turned into uniforms, and pushed through each coefficient's own quantile function.
-That is what lets a lognormal price coefficient be correlated with a triangular
+A lognormal price coefficient can therefore be correlated with a triangular
 quality coefficient, which no simpler scheme manages:
 
 ```{r correlated-mixed}
@@ -321,14 +320,13 @@ simulated data have correlated tastes.
 ## Notes and limits
 
 Correlation enters the **data generating process**. Estimating it is another
-matter: `model = "mixed"` fits independent random parameters whatever
-`correlation` says. That is not an oversight so much as the interesting case, since
-the gap between the two is exactly what you would be measuring.
+matter. `model = "mixed"` fits independent random parameters whatever
+`correlation` says, and the gap between the two is what you would be measuring.
 
-Draws are **pseudo-random**, not Halton or MLHS. That is deliberate: quasi-random
-sequences belong in the *estimation* of a mixed logit, where they approximate an
-integral. Here you are generating a population, and for that you want genuine
-randomness.
+Draws are **pseudo-random**, not Halton or MLHS. Quasi-random sequences belong in
+the *estimation* of a mixed logit, where they approximate an integral. Here you
+are generating a population, so you want random draws rather than a sequence
+designed to fill the space evenly.
 
 The **model estimated is still an MNL**. To fit a mixed logit to these data, set
 `estimate = FALSE`, take the simulated datasets, and pass them to `mixl` or

@@ -40,8 +40,8 @@ list it contains \code{identified}, \code{rank}, \code{n_terms}, \code{aliased},
 A choice model is identified by the variation \emph{within} each choice situation.
 If two attributes always move together across the alternatives on offer, no
 sample size will separate their coefficients, and the estimates you get back
-will be meaningless rather than merely imprecise. This is easy to do by
-accident, and nothing downstream complains: the models converge, the summary
+will be meaningless rather than imprecise. This is easy to do by
+accident, and nothing downstream complains. The models converge, the summary
 table fills in, and the numbers are wrong.
 
 \code{check_design()} builds the matrix of identifying variation and reports whether

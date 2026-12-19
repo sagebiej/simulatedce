@@ -19,8 +19,8 @@ entirely. Some look only at price. Some always take the status quo. Decision
 groups let you simulate a sample where different people follow different rules,
 then see what your model makes of it.
 
-The question this answers is uncomfortable and worth asking: if a third of my
-respondents ignore the attribute my paper is about, will I notice?
+The question it answers is uncomfortable. If a third of my respondents ignore
+the attribute my paper is about, will I notice?
 
 ## How it works
 
@@ -71,7 +71,7 @@ bcoeff <- list(bprice = -0.3, bquality = 0.5, borigin = 0.4)
 ```
 
 With two alternatives, what a logit can identify comes from the *differences*
-between them, so it is worth checking those before simulating anything:
+between them, so check those before simulating anything:
 
 ```{r check-design}
 diffs <- with(design, data.frame(
@@ -92,11 +92,11 @@ difference patterns and modest correlations mean they are identified comfortably
 rather than only just. A design whose attribute differences are collinear, or that
 offers only a handful of patterns, produces nonsense estimates and the occasional
 run that walks off to infinity while still reporting successful convergence. That
-is worth 30 seconds of checking, whether the design came from Ngene or from your
-own head.
+check takes 30 seconds, whether the design came from Ngene or from your own
+head.
 
 The first rule is ordinary RUM over all three attributes. The second ignores
-origin: the term is simply absent from the utility functions.
+origin, which is absent from its utility functions.
 
 ```{r groups}
 ul <- list(
@@ -118,7 +118,7 @@ appear in its utility function, not by having its own coefficient values. If you
 want a group with a different price sensitivity, give it a different coefficient
 name and add that name to `bcoeff`.
 
-## What non-attendance does to the estimates
+## The bias from non-attendance
 
 ```{r run}
 share_ignoring <- c(0, 0.25, 0.5, 0.75)
@@ -148,10 +148,10 @@ The estimate is an average over people who care and people who do not. The other
 two coefficients are barely touched, because non-attendance is specific to one
 attribute.
 
-That is the trap. A halved `borigin` looks exactly like a real preference that is
-weaker than you thought. Nothing in the output says "half your sample was not
-reading this attribute". Simulating the heuristic first is what tells you what
-size of estimate is consistent with what share of non-attendance.
+That is the trap. A halved `borigin` is indistinguishable from a preference that
+is weaker than you thought. Nothing in the output says "half your sample was not
+reading this attribute". Simulating the heuristic first tells you which size of
+estimate is consistent with which share of non-attendance.
 
 ## Power under a heuristic
 
@@ -257,7 +257,7 @@ all(tapply(d$group, d$ID, function(x) length(unique(x))) == 1)
 ```
 
 The `group` column is part of the simulated data, so it also gives you a
-benchmark: you know the true class membership, which is exactly what a latent
-class model has to recover. Simulating with known groups and then fitting a
+benchmark. You know the true class membership, which is what a latent class
+model has to recover. Simulating with known groups and then fitting a
 latent class model to the result is a good way to find out how well that model
 can do on your design.

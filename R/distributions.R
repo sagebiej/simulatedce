@@ -185,7 +185,7 @@ draw_from_spec <- function(spec, n) {
 
 #' Map uniform numbers on (0, 1) to a spec's marginal distribution
 #'
-#' This is what makes correlated draws possible: correlate on the uniform scale,
+#' This makes correlated draws possible. Correlate on the uniform scale,
 #' then push each one through its own marginal.
 #' @noRd
 quantile_from_spec <- function(spec, u) {
@@ -194,7 +194,7 @@ quantile_from_spec <- function(spec, u) {
 
 #' Population mean implied by a bcoeff element
 #'
-#' This is the value an MNL should recover, so it is what `truepar` reports.
+#' This is the value an MNL should recover, so `truepar` reports it.
 #' @noRd
 spec_mean <- function(spec, nm = "<unnamed>") {
   spec <- as_dist_spec(spec, nm)
@@ -387,8 +387,8 @@ build_mixed_script <- function(script, bcoeff, random = NULL) {
 
 #' Start values for a mixed logit, warm-started from the multinomial logit fit
 #'
-#' A scale parameter must not start at zero: the draws are symmetric, so the
-#' gradient there is zero and the optimiser cannot move. For the lognormal shapes
+#' A scale parameter must not start at zero, because the draws are symmetric, so
+#' the gradient there is zero and the optimiser cannot move. For the lognormal shapes
 #' the location is on the log scale, so the multinomial estimate is logged first.
 #' @noRd
 mixed_start_values <- function(mnl_coefficients, beta_names, bcoeff, random) {

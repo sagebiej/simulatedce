@@ -1,8 +1,8 @@
 ---
-title: "Availability, mixed logit, and fitting your own model"
+title: "Availability, mixed logit, WTP space, and your own estimator"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Availability, mixed logit, and fitting your own model}
+  %\VignetteIndexEntry{Availability, mixed logit, WTP space, and your own estimator}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -79,11 +79,11 @@ sim <- sim_all(
 table(offered = sim$av3, chosen = sim$CHOICE)
 ```
 
-The zero in the top right is the point: the opt-out is never chosen in the choice
-situations where it was withheld.
+The opt-out is never chosen in the choice situations where it was withheld,
+which is the zero in the top right.
 
 When estimating, the availability matrix goes to the model instead of a matrix of
-ones, so the choice probabilities are normalised over what was actually on offer:
+ones, so the choice probabilities are normalised over the alternatives on offer:
 
 ```{r estimate}
 res <- sim_all(
@@ -102,8 +102,8 @@ round(
 )
 ```
 
-`bnone` is recovered even though the opt-out was on offer only half the time. That
-is the check worth making: if the availability had been ignored, the model would
+`bnone` is recovered even though the opt-out was on offer only half the time.
+That is the check to make. Had the availability been ignored, the model would
 have seen the opt-out chosen half as often relative to what it thought was
 available, and put `bnone` too low.
 
@@ -152,7 +152,7 @@ The multinomial logit has no `sigma_bprice` to report, so that cell is missing, 
 its `bprice` is pulled towards zero. The mixed logit recovers both the mean and the
 standard deviation of the price coefficient.
 
-### What the parameters mean
+### Parameters, not moments
 
 A mixed logit estimates a distribution's own parameters, not its moments. For a
 `normal` those coincide: `bprice` is the mean and `sigma_bprice` the standard
@@ -237,10 +237,10 @@ round(
 Willingness to pay comes back as a parameter with its own standard error and its
 own coverage, rather than as a ratio that inherits the error of both coefficients.
 
-One thing to know: `check_design()` cannot judge a specification like this. Its
-whole method is to read each coefficient's regressor off the utility, and that only
-works when the utility is linear in the coefficients. It says so rather than
-blaming the design:
+`check_design()` cannot judge a specification like this. Its whole method is to
+read each coefficient's regressor off the utility, and that only works when the
+utility is linear in the coefficients. It says so rather than blaming the
+design:
 
 ```{r wtp-check}
 check_design(wtp_design, u = ul_wtp)
@@ -286,7 +286,7 @@ plain_mnl <- function(data, spec) {
 }
 ```
 
-Twenty lines, and it plugs straight in:
+About 20 lines, and it plugs straight in:
 
 ```{r use-own}
 own <- sim_all(
@@ -318,9 +318,8 @@ round(
 ```
 
 On the same simulated data the two agree to within about a millionth, the rest
-being the difference between two optimisers' stopping rules. That is a reassuring
-thing to know about both of them, and writing a second estimator is a practical way
-to check the first.
+being the difference between two optimisers' stopping rules. Writing a second
+estimator is a practical way to check the first.
 
 Everything downstream still works: power, convergence counts and the aggregated
 comparison across designs all read the standardised result rather than anything
@@ -332,7 +331,7 @@ own$powa_by_par
 own$convergence$d[c("runs", "converged", "failed")]
 ```
 
-### What to watch out for
+### Two traps
 
 `keep_models = TRUE` returns whatever you put in `model`, untouched, in the
 numbered slots of the results. With the default backend that is a `mixl` object
@@ -340,10 +339,10 @@ carrying its own copy of the data; with the estimator above it is what `optim()`
 returned.
 
 In parallel mode your function is sent to worker processes, so it has to be
-self-contained: use `::` for packages, and remember that anything holding an
-external pointer, such as a compiled model, does not survive the trip and has to
-be rebuilt inside the function. That is exactly why the default backend recompiles
-its model once per worker rather than shipping one across.
+self-contained. Use `::` for packages. Anything holding an external pointer, such
+as a compiled model, does not survive the trip and has to be rebuilt inside the
+function, which is why the default backend recompiles its model once per worker
+rather than shipping one across.
 
 See `?estimators` for the full contract.
 
@@ -353,7 +352,7 @@ Which shape you need depends on the package:
 
 | Package | Format | What to do |
 |---|---|---|
-| `mixl`, `apollo` | wide, one row per choice occasion | nothing, that is what you get |
+| `mixl`, `apollo` | wide, one row per choice occasion | nothing, already the right shape |
 | `mlogit`, `gmnl`, `survival::clogit` | long, one row per alternative | `to_long()` |
 
 ```{r to-long}

@@ -2,7 +2,7 @@
 % Please edit documentation in R/spdesign_utils.R
 \name{extract_b_values}
 \alias{extract_b_values}
-\title{Title Extracts beta values from an spdesign object}
+\title{Extract beta values from an spdesign object}
 \usage{
 extract_b_values(input_list)
 }
@@ -13,7 +13,7 @@ extract_b_values(input_list)
 A named list with parameter values which can be used in \code{sim_all}
 }
 \description{
-Title Extracts beta values from an spdesign object
+Extract beta values from an spdesign object
 }
 \examples{
 d <- system.file("extdata", "CSA", "linear", "BLIeff.RDS", package = "simulateDCE")

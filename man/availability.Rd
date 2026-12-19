@@ -17,11 +17,11 @@ Availability is respected in both halves of the package. When simulating, an
 unavailable alternative cannot be chosen however high its utility comes out.
 When estimating, the availability matrix is passed to the model rather than a
 matrix of ones, so the choice probabilities are normalised over the alternatives
-that were actually offered.
+that were offered.
 }
 \section{A no-choice alternative}{
 
-A no-choice, opt-out or status-quo option is just an alternative whose utility
+A no-choice, opt-out or status-quo option is an alternative whose utility
 has no attributes, only a constant:
 
 \if{html}{\out{<div class="sourceCode">}}\preformatted{u1 = list(

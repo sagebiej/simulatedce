@@ -113,7 +113,7 @@ names have had their dots turned into underscores, because that is what the
 estimation needs. Inside `manipulations` you still write the dotted names, since
 manipulations run before that rename.
 
-## Why not just edit the design file?
+## Why not edit the design file?
 
 You could, and sometimes you should. `manipulations` earns its place when:
 
@@ -169,8 +169,8 @@ comes later in the list. Order matters, and the next section returns to that.
 Not every column you can compute is a column you can estimate. A term that is a
 linear function of the ones already there leaves the model unidentified, and no
 sample size fixes it. The classic trap is a dummy for "the cheaper alternative" in
-a design where the two alternatives mirror each other: being cheaper then follows
-deterministically from the cost difference, and every run fails.
+a design where the two alternatives mirror each other. Being cheaper then
+follows deterministically from the cost difference, and every run fails.
 
 The check is cheap. Build the matrix of attribute differences, including your new
 column, and look at its rank:
@@ -244,9 +244,9 @@ d <- sim_all(
 head(d[, c("ID", "alt1_cost", "alt1_cost_rel")], 5)
 ```
 
-`mean(alt1.cost)` is the mean over that respondent's own choice sets, not over the
-whole sample. That is what you want for anything reference-dependent, and worth
-knowing before you write an expression that assumes otherwise.
+`mean(alt1.cost)` is the mean over that respondent's own choice sets, not over
+the whole sample. You want that for anything reference-dependent. Keep it
+in mind before you write an expression that assumes the whole sample.
 
 ## Order matters
 

@@ -19,7 +19,7 @@ formats into the one data frame the rest of the package works with, and
 
 This vignette uses the real designs bundled with the package.
 
-## What a design looks like once it is read
+## A design once it is read
 
 Whatever the source, you get one row per choice situation, a `Choice.situation`
 column, and a `Block` column when the design is blocked:
@@ -39,7 +39,7 @@ head(design[, 1:6], 4)
 table(design$Block)
 ```
 
-Sixty choice situations in five blocks, so each respondent sees 12.
+60 choice situations in 5 blocks, so each respondent sees 12.
 
 ## The four formats
 
@@ -83,8 +83,8 @@ csa <- readRDS(system.file("extdata", "CSA", "linear", "BLIeff.RDS",
 extract_b_values(csa$utility)
 ```
 
-That is a convenient starting point for a simulation: simulate from the priors the
-design was optimised for, and you learn whether the design delivers on its own
+That is a convenient starting point. Simulate from the priors the design was
+optimised for, and you learn whether the design delivers on its own
 assumptions.
 
 ### idefix
@@ -138,8 +138,8 @@ readdesign(odd)
 ```
 
 Guessing is convenient when a folder mixes formats, since `sim_all()` reads
-everything in it. Naming the type explicitly is still better when you know it: it
-turns a wrong guess into an error rather than into a strange result.
+everything in it. Naming the type explicitly is still better when you know it,
+because it turns a wrong guess into an error rather than a strange result.
 
 ## Running over a folder
 
@@ -181,7 +181,7 @@ round(
 ```
 
 Both designs recover the coefficients. The `sd` columns are the comparison you
-came for: they say how precisely each design pins the parameters down at this
+came for. They say how precisely each design pins the parameters down at this
 sample size. Power says the same thing in the units a reviewer will ask about:
 
 ```{r power}
@@ -192,7 +192,7 @@ Only files matching `pattern` are treated as designs, by default anything ending
 in `.ngd` or `.rds`. A stray note or plot in the folder is ignored rather than
 breaking the run. Widen `pattern` if your designs use a different extension.
 
-## Things worth checking
+## Checks before simulating
 
 **Are the blocks equal?** Every respondent must see the same number of choice
 situations, so blocks of different sizes are an error. Check with
@@ -217,6 +217,6 @@ c(
 )
 ```
 
-Rank equal to the number of attributes means all of them are identified. This is a
-sensible thing to run on any design before you spend a night simulating with it,
-including one that came from design software.
+Rank equal to the number of attributes means all of them are identified. Run
+this on any design before you spend a night simulating with it, including one
+that came from design software.

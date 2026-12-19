@@ -55,7 +55,7 @@ result <- sim_all(
 )
 ```
 
-## What is in the result
+## The result object
 
 ```{r structure}
 names(result)
@@ -102,9 +102,8 @@ head(result$designA[[1]]$data[, c("ID", "task", "CHOICE")], 3)
 head(result$estimates, 3)
 ```
 
-`estimates` is the long table behind the plots: one row per run per design, with a
-`design` column. It is the thing to use for any comparison you want to make
-yourself.
+`estimates` is the long table behind the plots, one row per run per design, with
+a `design` column. Use it for any comparison you want to make yourself.
 
 ```{r summaryall}
 sa <- result$summaryall
@@ -123,7 +122,7 @@ round(
 )
 ```
 
-Three columns say how well the design does rather than merely what it produced:
+Three columns say how well the design does rather than only what it produced:
 
 ```{r accuracy}
 round(
@@ -170,7 +169,7 @@ result$graphs$bprice
 
 ## Convergence
 
-Worth a glance on every real run:
+Check this on every real run:
 
 ```{r convergence}
 result$convergence$designA
@@ -221,12 +220,12 @@ towards parallel, because the startup cost stays the same while the work grows, 
 a mixed logit or a model with a dozen coefficients benefits much sooner than this
 table suggests. Time your own case rather than assuming.
 
-One thing to know about reproducibility. Both modes reproduce from a seed, but they
-do not produce the *same* numbers, because parallel runs draw from separate
-L'Ecuyer streams rather than from this session's stream. What parallel results do
-not depend on is how many workers you use, so a rerun on a different allocation
-still reproduces. So set a seed and stick to one mode; do not expect a sequential
-run and a parallel run to agree run for run.
+Both modes reproduce from a seed, but they do not produce the *same* numbers,
+because parallel runs draw from separate L'Ecuyer streams rather than from this
+session's stream. Parallel results do not depend on how many workers you use, so
+a rerun on a different allocation still reproduces. Set a seed, stick to one
+mode, and do not expect a sequential run and a parallel run to agree run for
+run.
 
 `workers` sets the number of processes. Leave it out and `future` picks, which on a
 cluster means it reads `SLURM_CPUS_PER_TASK` and does the right thing. If you have
@@ -236,9 +235,9 @@ untouched.
 ### Memory
 
 Every estimated model carries its own copy of the simulated data, and with
-thousands of runs that is what fills the memory rather than anything else. Sixty
+thousands of runs those copies fill the memory rather than anything else. 60
 runs of 300 respondents came to 23 MB with the models kept and 0.08 MB without.
-Dropping the models is what does the work; dropping the utility columns on its own
+Dropping the models does the work; dropping the utility columns on its own
 only saved about a quarter.
 
 ```{r lean}
@@ -288,7 +287,7 @@ list.files(save_dir)
 
 ## Merging runs from different times
 
-This is what `savefile` is really for. Simulate three designs today, add a fourth
+`savefile` exists for this. Simulate three designs today, add a fourth
 next month, and put the results together:
 
 ```{r merge}

@@ -1,4 +1,4 @@
-#' Title Extracts beta values from an spdesign object
+#' Extract beta values from an spdesign object
 #'
 #' @param input_list the list where the parameters are stored. Usually this is `design$utility`
 #'

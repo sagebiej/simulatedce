@@ -43,6 +43,9 @@ devtools::install_git('https://github.com/sagebiej/simulateDCE', ref = "devel")
 ```
 
 
+Full documentation, including all vignettes, is at
+<https://sagebiej.github.io/simulatedce/>.
+
 ## Example
 
 This is a basic example for a simulation. Two designs are read from a folder, and
@@ -193,7 +196,7 @@ bcoeff_moments(bcoeff_mixed)
 #> 3    bwarte         fixed  0.02000000 0.000000000
 ```
 
-Pass it to `sim_all()` exactly as before. See
+Pass it to `sim_all()` as before. See
 `vignette("random-parameters", package = "simulateDCE")`.
 
 ## Designs without blocks
@@ -221,7 +224,7 @@ table(table(drawn$Choice.situation))
 ## Checking a design before you use it
 
 A design whose attributes always move together will still converge and still fill
-in a summary table. The numbers will just be wrong. `check_design()` says so first:
+in a summary table. The numbers will be wrong. `check_design()` says so first:
 
 
 ``` r
@@ -248,4 +251,4 @@ check_design(design)
 | `manipulations` | Changing attributes before utilities are computed |
 | `unblocked-designs` | Drawing choice sets at random per respondent |
 | `results` | The output, and running large simulations |
-| `estimators` | Availability, mixed logit, WTP space, and fitting your own model |
+| `estimators` | Availability, mixed logit, WTP space, and your own estimator |

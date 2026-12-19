@@ -1,8 +1,8 @@
 #' Conditionally emit a message based on verbose level
 #'
 #' The message is only built when it will be shown, so anything expensive can be
-#' passed in freely. Do not rely on side effects inside `...`: they will not run
-#' below the requested level.
+#' passed in freely. Do not rely on side effects inside `...`, because they will
+#' not run below the requested level.
 #' @param verbose Current verbose setting (integer 0-3)
 #' @param level Minimum verbose level required to print this message
 #' @param ... Arguments passed to message()
@@ -209,8 +209,8 @@ modify_bcoeff_names <- function(bcoeff, verbose = 3) {
 
 #' Regular expression matching the utility columns simulate_choices() creates
 #'
-#' Anchored on purpose: a design variable called `U_pay` or `V_total` must not be
-#' mistaken for an alternative's utility.
+#' Anchored on purpose, because a design variable called `U_pay` or `V_total`
+#' must not be mistaken for an alternative's utility.
 #' @noRd
 utility_col_pattern <- function(prefixes = c("V", "e", "U")) {
   paste0("^(", paste(prefixes, collapse = "|"), ")_[0-9]+$")

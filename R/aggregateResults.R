@@ -82,7 +82,7 @@ aggregateResults <- function(all_designs, fromfolder = NULL, print_plots = FALSE
     dplyr::select(!dplyr::ends_with("vars")) %>%
     tibble::rownames_to_column("parname") %>%
     ## `quantity` says what each row is, so nothing downstream has to know the
-    ## naming scheme in order to pick out the coefficients.
+    ## naming scheme to pick out the coefficients.
     dplyr::mutate(quantity = quantity_of(.data$parname)) %>%
     dplyr::mutate(parname = stringr::str_remove(.data$parname, "^est_")) %>%
     dplyr::left_join(bcoeff_table(bcoeff, model = model), by = "parname") %>%
