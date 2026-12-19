@@ -1,0 +1,88 @@
+url: https://sagebiej.github.io/simulatedce/
+
+template:
+  bootstrap: 5
+  bslib:
+    primary: "#1f5673"
+    base_font: {google: "Source Sans 3"}
+    heading_font: {google: "Source Sans 3"}
+    code_font: {google: "JetBrains Mono"}
+
+home:
+  title: Simulate data for discrete choice experiments
+  description: >
+    Write down a data generating process, simulate respondents who behave that
+    way, estimate your model on the simulated data many times over, and see how
+    the estimates behave before you go to the field.
+
+navbar:
+  structure:
+    left:  [intro, articles, reference, news]
+    right: [search, github]
+
+reference:
+- title: Running a simulation
+  desc: >
+    The usual entry point is `sim_all()`, which runs every design in a folder.
+    The functions below it are exported so a single step can be run on its own.
+  contents:
+  - sim_all
+  - sim_choice
+  - simulate_choices
+  - createDataset
+
+- title: Designs
+  desc: >
+    Reading a design from Ngene, spdesign or idefix, checking that it can
+    identify your model, and handing choice sets out to respondents.
+  contents:
+  - readdesign
+  - check_design
+  - draw_sets
+
+- title: Coefficients and distributions
+  desc: >
+    Fixed coefficients are plain numbers. A coefficient that varies across
+    respondents is a distribution specification, and these functions build,
+    describe and correlate them.
+  contents:
+  - make_rand_params
+  - bcoeff_moments
+  - correlate
+  - extract_b_values
+
+- title: Results
+  desc: >
+    Collecting estimates across runs and designs, sample size calculations, and
+    reshaping simulated data for other estimation packages.
+  contents:
+  - aggregateResults
+  - power_curve
+  - to_long
+
+- title: Concepts
+  desc: >
+    Documentation pages rather than functions.
+  contents:
+  - availability
+  - estimators
+
+articles:
+- title: Inputs
+  navbar: Inputs
+  contents:
+  - design-files
+  - unblocked-designs
+  - manipulations
+
+- title: The data generating process
+  navbar: The data generating process
+  contents:
+  - random-parameters
+  - decision-groups
+
+- title: Estimation and output
+  navbar: Estimation and output
+  contents:
+  - estimators
+  - results

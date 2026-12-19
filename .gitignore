@@ -13,3 +13,7 @@ testdir/
 .DS_Store
 .RData
 Rplots.pdf
+
+# pkgdown site, built by CI
+docs/
+pkgdown/
